@@ -84,13 +84,23 @@ export async function fetchPosts(
         // Image URL 추출 - 타입 안전 처리
         let imageUrl: string | null = null;
         const imageProp = page.properties[imagePropertyName];
+        
+        // 디버깅: 이미지 속성 정보 출력
+        console.log(`[DEBUG] Image property "${imagePropertyName}":`, imageProp);
+        
         if (imageProp && 'files' in imageProp && imageProp.files?.[0]) {
           const file = imageProp.files[0];
+          console.log(`[DEBUG] Image file:`, file);
+          
           if ('file' in file && file.file?.url) {
             imageUrl = file.file.url;
+            console.log(`[DEBUG] Found file URL:`, imageUrl);
           } else if ('external' in file && file.external?.url) {
             imageUrl = file.external.url;
+            console.log(`[DEBUG] Found external URL:`, imageUrl);
           }
+        } else {
+          console.log(`[DEBUG] No image found in property "${imagePropertyName}"`);
         }
 
         // Date 추출 - 타입 안전 처리
